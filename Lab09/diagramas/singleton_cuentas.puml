@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Singleton · Repositorio de cuentas
+abstract class Cuenta {
+  # id, tipo : string
+  # saldo, deuda : double
+  # titulares : vector<string>
+  # operaciones : vector<TipoOperacion>
+  + getTipo() : const string&
+  + esTitular(cliente) : bool
+  + agregarOperacion(op)
+  + interes(op, monto, factor) : double
+  + estado(fechaCorte)
+  + adelantar(monto)
+  + liquidar()
+}
+class CuentaAhorro
+class CuentaJoven
+class CuentaPluss
+class CuentaEmpresarial
+class TarjetaCredito
+struct TipoOperacion {
+  + nombre : string
+  + tasaMin, tasaMax : double
+}
+class RepositorioCuentas <<Singleton>> {
+  - cuentas : vector<unique_ptr<Cuenta>>
+  - RepositorioCuentas()
+  {static} + getInstance() : RepositorioCuentas&
+  + agregar(cuenta)
+  + cuentasDe(cliente) : vector<Cuenta*>
+}
+class SesionCliente {
+  - cliente : string
+  + estadoGlobal(fecha)
+  + estadoPorTipo(tipo, fecha)
+  + adelantarDeuda(monto)
+  + liquidarDeuda()
+}
+Cuenta <|-- CuentaAhorro
+Cuenta <|-- CuentaJoven
+Cuenta <|-- CuentaPluss
+Cuenta <|-- CuentaEmpresarial
+Cuenta <|-- TarjetaCredito
+Cuenta *-- "*" TipoOperacion
+RepositorioCuentas *-- "*" Cuenta
+RepositorioCuentas <.. SesionCliente : getInstance()
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Prototype · Vivero de plantas
+abstract class Planta {
+  # nombre, sector : string
+  # altura, precio : double
+  {abstract} + clone() const : unique_ptr<Planta>
+  + setNombre(nombre)
+  + setAltura(altura)
+  + setPrecio(precio)
+  + mostrar() const
+}
+class Trepadora {
+  + clone() const : unique_ptr<Planta>
+}
+class ArbolNormal {
+  + clone() const : unique_ptr<Planta>
+}
+class Ornamental {
+  + clone() const : unique_ptr<Planta>
+}
+class Bonsai {
+  + clone() const : unique_ptr<Planta>
+}
+class ViveroFactory {
+  - prototipos : mapa de unique_ptr<Planta>
+  + registrar(clave, planta)
+  + crear(clave) const : unique_ptr<Planta>
+}
+class Cliente {
+  + main()
+}
+Planta <|-- Trepadora
+Planta <|-- ArbolNormal
+Planta <|-- Ornamental
+Planta <|-- Bonsai
+ViveroFactory *-- "*" Planta
+ViveroFactory <.. Cliente : usa
+Planta <.. Cliente : usa clones
+@enduml

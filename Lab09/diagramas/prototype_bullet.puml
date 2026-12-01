@@ -1,0 +1,29 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Prototype · Fábrica de balas
+abstract class Bullet {
+  # _bulletName : string
+  # _speed, _firePower : float
+  # _damagePower, _direction : float
+  {abstract} + clone() const : unique_ptr<Bullet>
+  + fire(direction)
+}
+class SimpleBullet {
+  + clone() const : unique_ptr<Bullet>
+}
+class GoodBullet {
+  + clone() const : unique_ptr<Bullet>
+}
+class BulletFactory {
+  - m_Bullets : map de prototipos
+  + createBullet(type) const : unique_ptr<Bullet>
+}
+class Client {
+  + main()
+}
+Bullet <|-- SimpleBullet
+Bullet <|-- GoodBullet
+BulletFactory *-- "*" Bullet
+BulletFactory <.. Client : usa
+Bullet <.. Client : usa clones
+@enduml
